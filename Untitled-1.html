@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Авторизация | Атоммаш</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Специфичные стили для страницы логина */
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top: 5px solid #003366;
+        }
+        .login-logo {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #003366;
+            margin-bottom: 10px;
+        }
+        .login-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #333; }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #003366;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .login-btn:hover { background: #0055aa; }
+        .error-msg { color: #dc3545; font-size: 14px; margin-top: 10px; text-align: center; display: none; }
+    </style>
+</head>
+<body style="background-color: #f0f2f5;">
+    <div class="login-container">
+        <div class="login-logo">АТОММАШ</div>
+        <div class="login-subtitle">Единая система корпоративных коммуникаций</div>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Почта или телефон</label>
+                <input type="text" id="loginInput" placeholder="example@atommash.ru" required>
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="passwordInput" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="login-btn">ВОЙТИ В СИСТЕМУ</button>
+            <div id="errorMsg" class="error-msg">Неверные данные для входа</div>
+        </form>
+    </div>
+    <script src="login.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Атоммаш Мессенджер</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="messenger-app">
+        <header class="header">
+            <div class="logo">Атоммаш</div>
+            <h1>Корпоративный Мессенджер</h1>
+        </header>
+
+        <div class="main-layout">
+            <aside class="sidebar">
+                <div class="user-profile">
+                    <div class="avatar"></div>
+                    <div class="user-info">
+                        <span class="user-name">Иванов И.И.</span>
+                        <span class="user-role">Руководитель</span> <!-- Или Сотрудник -->
+                    </div>
+                </div>
+                <nav class="navigation">
+                    <ul>
+                        <li><a href="#" class="active">Чат</a></li>
+                        <li><a href="#">Задачи (Руководство)</a></li>
+                        <li><a href="#">Заявки (Сотрудник)</a></li>
+                    </ul>
+                </nav>
+                <div class="user-list">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li class="contact active">
+                            <div class="contact-avatar"></div>
+                            <span class="contact-name">Петров А.В.</span>
+                            <span class="contact-status online"></span>
+                        </li>
+                        <li class="contact">
+                            <div class="contact-avatar"></div>
+                            <span class="contact-name">Сидорова Е.Н.</span>
+                            <span class="contact-status offline"></span>
+                        </li>
+                        <li class="contact">
+                            <div class="contact-avatar"></div>
+                            <span class="contact-name">Козлов Д.С.</span>
+                            <span class="contact-status online"></span>
+                        </li>
+                        <li class="contact management">
+                            <div class="contact-avatar"></div>
+                            <span class="contact-name">Директор О.О.</span>
+                            <span class="contact-status online"></span>
+                                                  </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="content-panel">
+                <!-- Раздел Чата -->
+                <section class="chat-view active">
+                    <div class="chat-header">
+                        <h2>Чат с Петровым А.В.</h2>
+                    </div>
+                    <div class="messages">
+                        <div class="message received">
+                            <div class="message-sender">Петров А.В.</div>
+                            <div class="message-text">Здравствуйте, Иван Иванович! Как дела с отчетом?</div>
+                            <div class="message-time">10:00</div>
+                        </div>
+                        <div class="message sent">
+                            <div class="message-sender">Вы</div>
+                            <div class="message-text">Добрый день! Отчет почти готов, отправлю к концу дня.</div>
+                            <div class="message-time">10:05</div>
+                        </div>
+                        <div class="message received">
+                            <div class="message-sender">Петров А.В.</div>
+                            <div class="message-text">Отлично, жду!</div>
+                            <div class="message-time">10:07</div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <textarea placeholder="Напишите сообщение..."></textarea>
+                        <button class="send-button">Отправить</button>
+                    </div>
+                </section>
+
+                <!-- Раздел Управления Задачами (для Руководства) -->
+                <section class="tasks-view">
+                    <div class="section-header">
+                        <h2>Управление задачами</h2>
+                    </div>
+                    <div class="task-form">
+                        <h3>Добавить новую задачу</h3>
+                        <input type="text" placeholder="Название задачи" class="task-title-input">
+                        <textarea placeholder="Описание задачи..."></textarea>
+                        <select class="task-assignee-select">
+                            <option value="">Назначить сотрудника</option>
+                            <option value="employee1">Петров А.В.</option>
+                            <option value="employee2">Сидорова Е.Н.</option>
+                            <option value="employee3">Козлов Д.С.</option>
+                        </select>
+                        <button class="add-task-button">Добавить задачу</button>
+                    </div>
+                    <div class="task-list">
+                        <h3>Актуальные задачи</h3>
+                        <div class="task-item">
+                            <div class="task-info">
+                                <span class="task-name">Подготовить презентацию по проекту X</span>
+                                <span class="task-assignee">Назначено: Петров А.В.</span>
+                            </div>
+                            <span class="task-status pending">В работе</span>
+                        </div>
+                        <div class="task-item">
+                            <div class="task-info">
+                                <span class="task-name">Проверить документацию по ТБ</span>
+                                <span class="task-assignee">Назначено: Сидорова Е.Н.</span>
+                            </div>
+                            <span class="task-status completed">Выполнена</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Раздел Заявок на Отпуск/Больничный (для Сотрудников) -->
+
+                

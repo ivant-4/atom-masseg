@@ -1,0 +1,450 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5; /* Светло-серый фон */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+}
+
+.messenger-app {
+    width: 90%;
+    max-width: 1200px;
+    height: 90vh;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header */
+.header {
+    background-color: #003366; /* Темно-синий, корпоративный */
+    color: #fff;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #002244;
+}
+
+.header .logo {
+    font-size: 24px;
+    font-weight: 700;
+    margin-right: 20px;
+    letter-spacing: 1px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+/* Main Layout */
+.main-layout {
+    display: flex;
+    flex-grow: 1;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    background-color: #f8f9fa; /* Очень светло-серый */
+    border-right: 1px solid #e0e0e0;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 10px;
+}
+
+.user-profile .avatar {
+    width: 50px;
+    height: 50px;
+    background-color: #0055aa; /* Синий для аватара */
+    border-radius: 50%;
+    border: 2px solid #003366;
+}
+
+.user-profile .user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-profile .user-name {
+    font-weight: 700;
+    color: #003366;
+}
+
+.user-profile .user-role {
+    font-size: 13px;
+    color: #666;
+}
+
+.navigation ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.navigation li a {
+    display: block;
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    border-left: 4px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.navigation li a:hover {
+    background-color: #e9ecef;
+    border-left-color: #0055aa;
+}
+
+.navigation li a.active {
+    background-color: #e0e7ed;
+    border-left-color: #003366;
+    font-weight: 700;
+    color: #003366;
+}
+
+.user-list {
+    padding: 0 20px;
+}
+
+.user-list h3 {
+    font-size: 16px;
+    color: #003366;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 5px;
+}
+
+.user-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.user-list .contact {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    gap: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.user-list .contact:last-child {
+    border-bottom: none;
+}
+
+.user-list .contact:hover {
+    background-color: #e9ecef;
+    border-radius: 4px;
+    padding-left: 5px;
+}
+
+.user-list .contact.active {
+    background-color: #e0e7ed;
+    border-radius: 4px;
+    padding-left: 5px;
+}
+
+.user-list .contact-avatar {
+    width: 35px;
+    height: 35px;
+    background-color: #6c757d; /* Серый для аватаров контактов */
+    border-radius: 50%;
+}
+
+.user-list .contact.management .contact-avatar {
+    background-color: #0055aa; /* Синий для аватаров руководства */
+}
+
+.user-list .contact-name {
+    flex-grow: 1;
+    font-size: 15px;
+}
+
+.user-list .contact-status {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.user-list .contact-status.online {
+    background-color: #28a745; /* Зеленый */
+}
+
+.user-list .contact-status.offline {
+    background-color: #6c757d; /* Серый */
+}
+
+/* Content Panel */
+.content-panel {
+    flex-grow: 1;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 25px; /* Общий отступ для всех секций */
+    gap: 30px; /* Отступ между секциями */
+    overflow-y: auto; /* Скролл для всего контента */
+}
+
+.content-panel section {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 20px;
+    background-color: #fdfdfd;
+}
+
+.content-panel .section-header h2 {
+    color: #003366;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 10px;
+}
+
+/* Chat View */
+.chat-view {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    min-height: 400px; /* Минимальная высота для чата */
+}
+
+.chat-view .chat-header {
+    background-color: #0055aa; /* Синий для заголовка чата */
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 6px 6px 0 0;
+    margin: -20px -20px 20px -20px; /* Выравнивание по краям секции */
+}
+
+.chat-view .chat-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 10px; /* Для скроллбара */
+    margin-bottom: 20px;
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    line-height: 1.4;
+}
+
+.message.received {
+    background-color: #e0e7ed; /* Светло-серый для полученных */
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+
+.message.sent {
+    background-color: #0055aa; /* Синий для отправленных */
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+
+.message-sender {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.message.sent .message-sender {
+    color: #e0e7ed;
+}
+
+.message-text {
+    font-size: 15px;
+}
+
+.message-time {
+    font-size: 10px;
+    color: #999;
+    align-self: flex-end;
+    margin-top: 5px;
+}
+
+.message.sent .message-time {
+    color: #cceeff;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+    margin-top: auto; /* Прижимает инпут к низу */
+}
+
+.chat-input textarea {
+    flex-grow: 1;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    resize: vertical;
+    min-height: 40px;
+    max-height: 100px;
+}
+
+.send-button {
+    background-color: #0055aa;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.2s ease;
+}
+
+.send-button:hover {
+    background-color: #004488;
+}
+
+/* Forms (Tasks, Leave) */
+.task-form, .leave-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background-color: #fdfdfd;
+}
+
+.task-form h3, .leave-form h3 {
+    color: #003366;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.task-form input[type="text"],
+.task-form textarea,
+.task-form select,
+.leave-form select,
+.leave-form input[type="date"] {
+    width: calc(100% - 22px); /* Учитываем padding и border */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+}
+
+.task-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.task-form button, .leave-form button {
+    background-color: #0055aa;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s ease;
+    align-self: flex-start; /* Кнопка прижимается к левому краю */
+}
+
+.task-form button:hover, .leave-form button:hover {
+    background-color: #004488;
+}
+
+.leave-form label {
+    font-size: 14px;
+    color: #555;
+    margin-top: 5px;
+}
+
+/* Lists (Tasks, Leave) */
+.task-list, .leave-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-list h3, .leave-list h3 {
+    color: #003366;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.task-item, .leave-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    background-color: #fdfdfd;
+}
+
+.task-info, .leave-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.task-name, .leave-type {
+    font-weight: 700;
+    color: #003366;
+    font-size: 15px;
+}
+
+.task-assignee, .leave-dates {
+    font-size: 13px;
+    color: #666;
+}
+
+.task-status, .leave-status {
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.task-status.pending, .leave-status.pending {
+    background-color: #ffc107; /* Желтый */
+    color: #333;
+}
+
+.task-status.completed, .leave-status.approved {
+    background-color: #28a745; /* Зеленый */
+}
+
+.leave-status.rejected {
+    background-color: #dc3545; /* Красный */
+}
